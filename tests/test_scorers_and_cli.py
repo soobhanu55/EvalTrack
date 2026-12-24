@@ -82,7 +82,10 @@ def test_cli_entry_points_run_check_and_report(scorer_module, tmp_path, monkeypa
     monkeypatch.setattr(sys, "argv", ["runner", scorer_module, "--history", hist])
     assert runner.main() == 0
     assert runner.main() == 0  # second run so there is something to compare
-    monkeypatch.setattr(sys, "argv", ["regression", scorer_module, "--history", hist, "--window", "1", "--max-latency-increase", "100"]  # sub-millisecond scorer: latency is noise)
+    records = [json.loads(line) for line in open(hist, encoding="utf-8")]
+    with open(hist, "w", encoding="utf-8") as f:  # the toy scorer takes microseconds, so its measured latency is noise
+        f.writelines(json.dumps({**r, "latency_ms": 1.0, "latency_p95_ms": 1.0}) + "\n" for r in records)
+    monkeypatch.setattr(sys, "argv", ["regression", scorer_module, "--history", hist, "--window", "1"])
     assert regression.main() == 0
     monkeypatch.setattr(sys, "argv", ["report", scorer_module, "--history", hist, "--last", "1"])
     assert report.main() == 0
