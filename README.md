@@ -4,7 +4,7 @@
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
 ```bash
-pip install evaltrack-gate        # no dependencies; import name: evaltrack_gate
+pip install git+https://github.com/soobhanu55/EvalTrack        # no dependencies; import name: evaltrack_gate
 ```
 
 Your scorer is any function that returns `{accuracy, latency_ms, n}`. `evaltrack-gate run` appends the result to a `history.jsonl` you
